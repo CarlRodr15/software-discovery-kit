@@ -1,6 +1,6 @@
 # Casos privados de clientes (descomenta si publicas este repo como guia publica)
-# casos/*
-# !casos/.gitkeep
+casos/*
+!casos/.gitkeep
 
 # Insumos crudos sensibles (audios, PDFs originales con datos reales, dumps)
 casos/**/insumos/*.pdf
