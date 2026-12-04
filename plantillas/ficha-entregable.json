@@ -1,0 +1,20 @@
+{
+  "modo": "publico",
+  "nombre_proyecto": "[Nombre del Sistema o Plataforma]",
+  "entidad_o_cliente": "[Nombre de la Entidad Pública o Empresa Privada]",
+  "dependencia": "[Secretaría / Oficina / Área Responsable]",
+  "numero_contrato": "[Ej. CPS-000-2026]",
+  "objeto_contrato": "[Objeto contractual o alcance general del servicio]",
+  "obligacion_asociada": "[Ej. Producto 1: Levantamiento de requerimientos y arquitectura]",
+  "contratista_o_responsable": "Carlos Andrés Rodríguez Benjumea",
+  "supervisor": "[Nombre y Cargo del Supervisor o Aprobador]",
+  "version": "1.0",
+  "fecha": "",
+  "color_primario": "#1B365D",
+  "marco_normativo": [
+    "Política de Gobierno Digital (MinTIC) y Modelo de Seguridad y Privacidad de la Información (MSPI).",
+    "Ley 1581 de 2012 — Régimen General de Protección de Datos Personales.",
+    "Norma Técnica Colombiana NTC 5854 / WCAG 2.1 Nivel AA (Accesibilidad Web).",
+    "Estándares OWASP Top 10 de seguridad en aplicaciones web y APIs."
+  ]
+}
