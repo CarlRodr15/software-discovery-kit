@@ -1,0 +1,23 @@
+# Casos privados de clientes (descomenta si publicas este repo como guia publica)
+# casos/*
+# !casos/.gitkeep
+
+# Insumos crudos sensibles (audios, PDFs originales con datos reales, dumps)
+casos/**/insumos/*.pdf
+casos/**/insumos/*.docx
+casos/**/insumos/*.xlsx
+casos/**/insumos/*.mp3
+casos/**/insumos/*.m4a
+casos/**/insumos/*.wav
+casos/**/insumos/*.sql
+casos/**/insumos/*.csv
+
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+*.log
