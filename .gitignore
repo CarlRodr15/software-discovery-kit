@@ -1,8 +1,8 @@
-# Casos privados de clientes (descomenta si publicas este repo como guia publica)
+# Casos privados de clientes y evidencias contractuales generadas
 casos/*
 !casos/.gitkeep
 
-# Insumos crudos sensibles (audios, PDFs originales con datos reales, dumps)
+# Insumos crudos sensibles y entregables Word generados por caso
 casos/**/insumos/*.pdf
 casos/**/insumos/*.docx
 casos/**/insumos/*.xlsx
@@ -11,6 +11,16 @@ casos/**/insumos/*.m4a
 casos/**/insumos/*.wav
 casos/**/insumos/*.sql
 casos/**/insumos/*.csv
+casos/**/entregables-word/*.docx
+casos/**/entregables-word/*.pdf
+
+# Membretes privados adicionales (conservar solo la plantilla base pública)
+plantillas/word/*.docx
+!plantillas/word/membrete-base.docx
+
+# Python cache
+__pycache__/
+*.py[cod]
 
 # Secretos y entorno
 .env
