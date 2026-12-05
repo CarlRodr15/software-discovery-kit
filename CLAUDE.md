@@ -25,3 +25,8 @@
 - **Lectura quirúrgica:** Lee únicamente los archivos del caso activo y las plantillas requeridas para la etapa en curso; no escanees otros casos dentro de `casos/`.
 - **Diagramas estándar:** Usa exclusivamente sintaxis **Mermaid** válida (`flowchart`, `sequenceDiagram`, `erDiagram`, `stateDiagram-v2`) para que se visualicen en VS Code/GitHub y se exporten a PNG en los entregables Word.
 - **Handoff compacto:** El paquete final en `casos/<slug-proyecto>/handoff/` debe ser denso, sin repeticiones ni teoría, optimizado para consumir la menor cantidad posible de tokens cuando se pase al entorno de programación.
+
+## 5. Austeridad IA y Controles Reforzados (v1.2)
+- **Principio de Austeridad IA:** Nunca propongas llamadas a modelos de IA donde una consulta SQL, una regla de negocio determinista o una validación simple resuelve el problema más rápido, más predecible y a $0.
+- **Autenticación y archivos:** Prohibido diseñar sistemas de autenticación caseros (usar proveedores probados como Supabase Auth, Auth.js o Clerk). Toda subida de archivos debe diseñarse con **URLs firmadas (Presigned URLs)** hacia almacenamiento privado (Cloudflare R2/S3) con limpieza de metadatos EXIF en imágenes.
+- **Cumplimiento legal desde el diseño:** Incluir desde requisitos autorización expresa **sin casillas pre-marcadas** + log auditable de aceptación (**Ley 1581 de 2012**), política de retención/supresión de datos y verificación de licencias de fuentes, imágenes y librerías open-source.

@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes de este repositorio se documentan siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-12-04
+
+### Agregado
+- **Infraestructura y archivos (`disenar-arquitectura` + `03-arquitectura-y-datos.md`):** Patrón estándar de subida directa con **Presigned URLs + Cloudflare R2/S3 privado + CORS + limpieza EXIF**, tabla de límites reales de hosting gratuito vs. comercial (Vercel Hobby, Render, Cloudflare Pages) y regla de no construir autenticación casera.
+- **Seguridad y austeridad IA (`CLAUDE.md` + `disenar-arquitectura`):** Principio de austeridad IA, aislamiento estricto de contexto IA por usuario/tenant, revocación de sesiones al cambiar clave, anti-enumeración y filtro obligatorio `deleted_at IS NULL` en *soft-delete*.
+- **Cumplimiento legal y apps móviles (`levantar-requisitos` + `02-requisitos-srs.md`):** Controles **Ley 1581 de 2012** (casilla sin pre-marcar + log auditable de aceptación, retención/supresión, verificación de licencias de terceros) y requisitos obligatorios de App Store / Google Play (borrado de cuenta in-app, cuenta demo y justificación de permisos).
+- **Dirección visual (`disenar-ux` + `04-flujos-ux-ui.md`):** Vocabulario exacto de layouts (*Bento, Split, Masonry, Hero full bleed, Editorial*), lista anti-cliché de diseño IA genérico, mínimo táctil `44x44px`, prevención de FOUT/CLS, no *preloaders* artificiales y canal visible de soporte/PQRS.
+- **Guías actualizadas (`00`, `02`, `03`, `04`):** Incorporación de estrategia `/advisor opus` (Sonnet + Opus + Haiku) y estándares de v1.2.0.
+
 ## [1.1.0] - 2026-12-04
 
 ### Agregado

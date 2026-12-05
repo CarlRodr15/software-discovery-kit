@@ -51,3 +51,7 @@ Cuando actualices skills, guías, plantillas o el motor de exportación en este 
 - Ejecuta `/clear` entre cada una de las etapas.
 - Usa **Sonnet** para casi todo; reserva **Opus** solo si la arquitectura de datos o las reglas de negocio son inusualmente complejas.
 - Nunca dejes pasar puntos `[PENDIENTE POR CONFIRMAR]` críticos a la fase de código ni a un entregable contractual firmado.
+
+### Estrategia de Modelos (`/advisor opus`) y Austeridad IA
+- En sesiones de **Claude Code (Plan Pro)**, activa `/advisor opus` para combinar los tres modelos: **Sonnet** redacta y ejecuta el trabajo diario, **Opus** asesora únicamente en decisiones complejas de arquitectura o revisión final, y **Haiku** corre tareas ligeras de búsqueda/lectura.
+- Aplica siempre **Austeridad IA** en tus diseños: no incorpores llamadas a modelos de IA donde una regla determinista o consulta SQL resuelve el requisito con menor costo y mayor confiabilidad.

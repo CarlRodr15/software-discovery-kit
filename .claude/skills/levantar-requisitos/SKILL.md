@@ -36,3 +36,8 @@ Al terminar, muestra en pantalla un bloque breve con:
 - **Contradicciones detectadas** en los insumos.
 - **Lista numerada de puntos `[PENDIENTE POR CONFIRMAR]`** que deben aclararse antes de pasar a `/disenar-arquitectura`.
 - Recordatorio de ejecutar `/clear` antes de la siguiente etapa.
+
+## Cumplimiento Legal, Privacidad y Tiendas Móviles (v1.2)
+- **Protección de datos (Ley 1581 de 2012 / Habeas Data):** Especifica siempre política de privacidad y términos visibles, **casilla de aceptación sin pre-marcar** con registro auditable (usuario, fecha/hora, versión aceptada), consentimiento separado para comunicaciones comerciales, tiempo de retención y flujo de descarga/eliminación de datos personales.
+- **Licencias de terceros:** Documenta la obligación de verificar licencias de fuentes tipográficas, bancos de imágenes y librerías open-source antes de la entrega contractual.
+- **Si el proyecto incluye app móvil (App Store / Google Play):** Incluye obligatoriamente: (1) pantalla funcional para eliminar cuenta y datos; (2) cuenta demo de prueba para revisores; (3) justificación clara antes de pedir cada permiso (cámara, ubicación, notificaciones); y (4) enlace activo a la Política de Privacidad.

@@ -35,3 +35,8 @@ El documento debe contener obligatoriamente:
 ## Paso 3: Cierre
 
 Indica si alguna pantalla quedó demasiado cargada y conviene dividirla en pasos (*wizard* o subvistas). Sugiere `/clear` antes de pasar a `/planificar-proyecto`.
+
+## Dirección Visual Profesional y Reglas Anti-Cliché IA (v1.2)
+- **Vocabulario exacto de composición:** Especifica el layout real de cada vista en lugar de adjetivos vagos: **Bento grid**, **Split screen**, **Masonry**, **Hero full bleed**, **Editorial asimétrico** o **Dashboard de densidad controlada**.
+- **Patrones prohibidos (anti-estética IA genérica):** Evita flechas decorativas en todos los botones, *badges*/pastillas repetitivas sobre cada título, íconos `✨`, 3 tarjetas idénticas en fila por defecto, puntos verdes parpadeando sin estado real, brillos difuminados excesivos, textos vacíos (*"Transforma"*, *"Sin esfuerzo"*) y métricas inventadas.
+- **Calidad interactiva y soporte:** Define objetivo táctil mínimo **`44x44px`** en móvil, **prohibición de *preloaders* artificiales con logo** (usar *skeletons* reales y respetar `prefers-reduced-motion`), prevención de saltos de fuente (FOUT/CLS) y un **canal visible de contacto / soporte / PQRS**.

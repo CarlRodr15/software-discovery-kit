@@ -36,3 +36,8 @@ Presiona `Ctrl + Shift + V` en VS Code sobre `03-arquitectura-y-datos.md` para p
 ## 5. Criterio de salida de la Etapa 3
 
 `03-arquitectura-y-datos.md` completo con ADRs, diagramas válidos, tablas con índices/RLS, contrato de API, lista de variables de entorno y modelo de amenazas mitigado.
+
+## Patrón de Archivos (Cloudflare R2), Hosting y AppSec Avanzado
+- **Subida de archivos:** Usa **Presigned URLs** (5 min) hacia un bucket privado (Cloudflare R2 o S3), validando MIME/tamaño en backend, restringiendo CORS a tu dominio y eliminando metadatos **EXIF/GPS** en imágenes.
+- **Hosting comercial vs. gratuito:** Evita desplegar proyectos pagos o institucionales en **Vercel Hobby** (prohíbe uso comercial) o backends activos en **Render Free** (hiberna a los 15 min).
+- **Controles críticos:** Autenticación delegada en proveedor probado, revocación de sesiones al cambiar clave, mensajes anti-enumeración, filtro `deleted_at IS NULL` en *soft-delete* y aislamiento por usuario/tenant si hay funciones con IA.
