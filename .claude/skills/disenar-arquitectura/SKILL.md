@@ -36,3 +36,10 @@ El documento debe contener obligatoriamente:
 ## Paso 3: Cierre
 
 Resume en pantalla las 3 decisiones técnicas más importantes y cualquier riesgo de costo o límite en servicios externos. Sugiere `/clear` antes de pasar a `/disenar-ux`.
+
+## Estándares Obligatorios de Infraestructura, Archivos y AppSec (v1.2)
+- **Austeridad IA:** Justifica cada integración con LLM; descarta IA donde SQL o lógica determinista baste. Si el sistema incluye funciones con IA, diseña **aislamiento estricto de contexto por usuario/tenant** y defensa contra *Prompt Injection*.
+- **Autenticación probada:** No diseñar autenticación casera; usar Supabase Auth, Auth.js o Clerk, y evaluar OAuth (*Continuar con Google*) cuando reduzca fricción. Exigir **revocación de sesiones al cambiar contraseña**, expiración definida y mensajes genéricos anti-enumeración en login/recuperación.
+- **Subida de archivos escalable:** Nunca enrutar binarios grandes a través del backend/Vercel (límite 4.5 MB). Usar **Presigned URLs** (expiración ~5 min) directo a bucket privado (**Cloudflare R2 / S3**), validando MIME/peso en servidor, configurando CORS al dominio exacto y limpiando **metadatos EXIF/GPS** en imágenes.
+- **Soft-delete seguro:** Toda entidad con borrado lógico debe exigir `deleted_at IS NULL` en consultas y políticas RLS.
+- **Criterios de hosting (gratuito vs. comercial/institucional):** Al redactar ADRs, recuerda que **Vercel Hobby prohíbe uso comercial**, **Render gratis hiberna tras 15 min**, **Cloudflare Pages** ofrece tráfico ilimitado y **GitHub Pages** es solo estático.

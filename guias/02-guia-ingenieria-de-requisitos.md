@@ -43,3 +43,7 @@ La matriz de Roles y Permisos define para cada entidad (`Usuarios`, `Registros`,
 ## 6. Criterio de salida de la Etapa 2
 
 Deben existir `01-brief-y-alcance.md` y `02-requisitos-srs.md` aprobados, y **resueltos** todos los `[PENDIENTE POR CONFIRMAR]` que afecten seguridad, roles o modelo de negocio.
+
+## Cumplimiento Legal (Ley 1581) y Tiendas Móviles
+- Todo proyecto que capture datos personales debe definir desde el SRS: política visible, **casilla de aceptación sin pre-marcar**, log auditable de consentimiento, consentimiento separado para marketing, retención y mecanismo de descarga/supresión.
+- Si el entregable contempla app móvil, documenta desde esta etapa la eliminación de cuenta in-app, credenciales demo para revisión en App Store / Google Play y justificación de permisos.

@@ -87,3 +87,23 @@ erDiagram
 | Fuerza bruta / Abuso API | Bots en `/login` o endpoints con IA/correo | Rate limiting por IP/usuario + antispam |
 | Fuga de secretos | API keys en bundle frontend o Git | Variables solo en servidor + `.gitignore` |
 | Datos personales | Recolección sin consentimiento o logs con PII | Cumplimiento Ley 1581 + logs saneados |
+
+## 8. Almacenamiento de Archivos, Hosting y Controles AppSec Avanzados
+
+### 8.1. Patrón de Subida de Archivos (Presigned URLs + Bucket Privado)
+- **Proveedor recomendado:** Cloudflare R2 (egreso $0) o S3 privado.
+- **Flujo:** API autentica y valida MIME/peso -> emite **Presigned URL** (expiración 5 min) -> navegador sube por `PUT` directo -> BD guarda únicamente la clave/ruta.
+- **Seguridad:** Bucket sin acceso público por defecto, CORS restringido al dominio exacto y eliminación de **metadatos EXIF/GPS** en imágenes subidas por usuarios.
+
+### 8.2. Criterios de Hosting (Gratuito vs. Comercial / Institucional)
+| Plataforma | Capa gratuita | Restricción clave para ADRs |
+| :--- | :--- | :--- |
+| **Vercel** | Hobby (personal) | **Prohibido uso comercial**; requiere plan Pro para clientes/entidades |
+| **Cloudflare Pages / R2** | Generosa (tráfico ilimitado / 10 GB R2) | Ideal para frontend estático/SSR ligero y almacenamiento sin cobro de egreso |
+| **Render** | Free tier web | **Se duerme tras 15 min de inactividad** (no apto para producción activa) |
+| **GitHub Pages** | Sitios estáticos | Solo contenido estático público sin backend |
+
+### 8.3. Controles AppSec y Austeridad IA
+- **Autenticación:** Proveedor probado (Supabase Auth / Auth.js / Clerk; OAuth opcional). Nunca construir auth casero.
+- **Sesiones y acceso:** Revocación de sesiones al cambiar clave, expiración explícita, anti-enumeración en login/recuperación y filtro obligatorio `deleted_at IS NULL` en *soft-delete*.
+- **Funciones con IA (si aplica):** Justificadas frente a lógica determinista y con aislamiento estricto de contexto por `user_id`/`tenant_id`.

@@ -60,3 +60,10 @@ flowchart LR
 - [ ] Imágenes con atributo `alt` descriptivo (y optimizadas en WebP).
 - [ ] Formularios públicos con antispam y checkbox sin premarcar de Ley 1581 (si aplica).
 - [ ] `favicon` y página `404` definidos.
+
+## 7. Composición Visual, Reglas Anti-Cliché y Canal de Soporte
+
+- **Layout principal por vista:** [Ej. Dashboard con barra lateral / Bento grid / Split screen / Editorial asimétrico].
+- **Reglas anti-estética IA genérica:** Sin *badges* repetitivos sobre cada título, sin íconos `✨`, sin 3 tarjetas idénticas de relleno, sin *copy* genérico ni datos falsos.
+- **Ergonomía y carga:** Botones y controles táctiles de mínimo **`44x44px`**, fuentes precargadas sin salto visual (FOUT/CLS), respeto a `prefers-reduced-motion` y cero pantallas de carga artificiales (solo *skeletons* reales).
+- **Canal de contacto / soporte / PQRS:** [Ubicación visible en footer o menú de ayuda + canal real de atención].

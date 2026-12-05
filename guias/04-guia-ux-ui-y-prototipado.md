@@ -34,3 +34,7 @@ Y en todo componente interactivo: `hover`, `focus-visible`, `active` y `disabled
 ## 5. Criterio de salida de la Etapa 4
 
 `04-flujos-ux-ui.md` completo con mapa de navegación, inventario de pantallas con los 4 estados, sistema de tokens visuales y checklist de accesibilidad.
+
+## Vocabulario de Layouts y Reglas Anti-Estética IA
+- Describe cada vista con vocabulario preciso (**Bento grid**, **Split screen**, **Masonry**, **Hero full bleed**, **Editorial asimétrico**) para eliminar ambigüedad en el traspaso a desarrollo.
+- Bloquea clichés visuales de IA (exceso de *badges*, íconos `✨`, flechas en cada botón, *preloaders* artificiales con logo) y exige mínimo táctil **`44x44px`**, prevención de saltos de fuente (FOUT/CLS), `prefers-reduced-motion` y canal visible de soporte/PQRS.

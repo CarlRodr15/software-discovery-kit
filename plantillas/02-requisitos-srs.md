@@ -50,3 +50,18 @@ Como **[rol]**, quiero **[acción]**, para **[beneficio]**.
 - **Contradicciones:** [Ninguna / Detallar conflicto encontrado].
 - **Pendientes:**
   - [ ] [Punto crítico por resolver antes de arquitectura].
+
+## 8. Cumplimiento Legal, Licencias y Requisitos Móviles
+
+### 8.1. Protección de Datos y Licencias (Ley 1581 de 2012)
+- [ ] Política de Tratamiento de Datos Personales y Términos de Uso visibles y enlazados.
+- [ ] Aceptación mediante **casilla sin pre-marcar** con registro auditable (`user_id`, `timestamp`, `version_politica`).
+- [ ] Consentimiento separado para comunicaciones/marketing y mecanismo de baja.
+- [ ] Plazo de retención definido y flujo para descargar o eliminar datos personales.
+- [ ] Verificación de licencias comerciales/libres para fuentes, imágenes y paquetes open-source.
+
+### 8.2. Requisitos Obligatorios para App Móvil (si aplica — App Store / Google Play)
+- [ ] Flujo in-app completo para **eliminar cuenta y datos asociados**.
+- [ ] Credenciales de cuenta demo preparadas para el equipo revisor de tiendas.
+- [ ] Mensajes previos explicando el uso de cada permiso (cámara, GPS, notificaciones).
+- [ ] Enlace público y activo a la Política de Privacidad sin requerir inicio de sesión.
