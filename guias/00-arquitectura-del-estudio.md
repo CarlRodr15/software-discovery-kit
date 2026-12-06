@@ -55,3 +55,8 @@ Cuando actualices skills, guías, plantillas o el motor de exportación en este 
 ### Estrategia de Modelos (`/advisor opus`) y Austeridad IA
 - En sesiones de **Claude Code (Plan Pro)**, activa `/advisor opus` para combinar los tres modelos: **Sonnet** redacta y ejecuta el trabajo diario, **Opus** asesora únicamente en decisiones complejas de arquitectura o revisión final, y **Haiku** corre tareas ligeras de búsqueda/lectura.
 - Aplica siempre **Austeridad IA** en tus diseños: no incorpores llamadas a modelos de IA donde una regla determinista o consulta SQL resuelve el requisito con menor costo y mayor confiabilidad.
+
+### Tres Modos de Operación (Público, Privado y Personal)
+- **`publico`:** Evidencia contractual formal para entidades del Estado (membrete, contrato, supervisor, marco normativo MinTIC/MSPI/Ley 1581/NTC 5854 y bloque de firmas).
+- **`privado`:** Propuesta y especificación técnica para empresas o clientes externos (alcance, hitos y control de cambios con firmas).
+- **`personal` (`blueprint-tecnico`):** Modo ligero para proyectos propios: cero campos de contrato, cero bloque de firmas, hoja técnica limpia y documento único (`01` a `05`) listo para diseñar y programar la aplicación.

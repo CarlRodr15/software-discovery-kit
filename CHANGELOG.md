@@ -2,6 +2,17 @@
 
 Todos los cambios relevantes de este repositorio se documentan siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.3.0] - 2026-12-05
+
+### Agregado
+- **Modo Proyecto Personal (`--modo personal`) y entregable `blueprint-tecnico`:** Nuevo formato limpio sin campos contractuales, sin control documental ni bloque de firmas, pensado para compilar en un único documento técnico (`01` a `05`) todo el levantamiento de apps personales (visión, funciones, arquitectura/BD, diseño UX/UI y plan de cortes verticales).
+- **Plantilla `plantillas/ficha-personal.json`:** Ficha técnica liviana (proyecto, autor, tipo de app, stack objetivo, repositorio y estándares técnicos).
+- **Hoja limpia automática:** Cuando `modo == "personal"` y no se pasa `--membrete`, el exportador crea un documento Word moderno con encabezado discreto y numeración de página sin caja institucional.
+- **Pruebas automatizadas (`scripts/test-kit.py`):** Cobertura CI ampliada a los tres modos (`publico`, `privado` y `personal`/`blueprint-tecnico`), verificando ausencia de campos contractuales y firmas en modo personal.
+
+### Corregido
+- **Exportador Word (`scripts/exportar-word.py`):** Limpieza de comillas invertidas Markdown (backticks) en encabezados, negritas, cursivas y cabeceras de tabla, y conversión automática de casillas `[ ]` / `[x]` a `☐` / `☑` dentro de celdas de tabla.
+
 ## [1.2.0] - 2026-12-04
 
 ### Agregado

@@ -44,6 +44,22 @@ def check_no_bom(path: Path):
     assert not raw.startswith(b"\xef\xbb\xbf"), f"BOM detectado en {path}"
 
 
+def extract_all_text(doc: Document) -> str:
+    chunks = [p.text for p in doc.paragraphs]
+    for t in doc.tables:
+        for row in t.rows:
+            for cell in row.cells:
+                chunks.append(cell.text)
+    for sec in doc.sections:
+        for p in sec.header.paragraphs:
+            chunks.append(p.text)
+        for t in sec.header.tables:
+            for row in t.rows:
+                for cell in row.cells:
+                    chunks.append(cell.text)
+    return "\n".join(chunks)
+
+
 def validar_estructura():
     for s in SKILLS:
         f = REPO / ".claude" / "skills" / s / "SKILL.md"
@@ -69,10 +85,18 @@ def validar_estructura():
     for key in ("modo", "entidad_o_cliente", "color_primario"):
         assert key in ficha, f"Falta clave '{key}' en ficha-entregable.json"
 
+    ficha_personal_path = REPO / "plantillas" / "ficha-personal.json"
+    assert ficha_personal_path.exists(), "Falta plantillas/ficha-personal.json"
+    check_no_bom(ficha_personal_path)
+    fp = json.loads(ficha_personal_path.read_text(encoding="utf-8"))
+    assert fp.get("modo") == "personal", "ficha-personal.json debe tener modo='personal'"
+    for key in ("nombre_proyecto", "autor", "tipo_app", "stack_objetivo", "color_primario"):
+        assert key in fp, f"Falta clave '{key}' en ficha-personal.json"
+
     membrete = REPO / "plantillas" / "word" / "membrete-base.docx"
     assert membrete.exists() and membrete.stat().st_size > 10000, "membrete-base.docx invalido"
     Document(str(membrete))
-    print("[OK] Estructura, 7 skills, 7 guias, 7 plantillas, JSON y membrete verificados.")
+    print("[OK] Estructura, 7 skills, 7 guias, 7 plantillas, fichas (institucional + personal) y membrete verificados.")
 
 
 def validar_privacidad_git():
@@ -130,6 +154,41 @@ def probar_exportador_word(guardar_demo: bool):
                 demo_out = REPO / "casos" / "demo-visual"
                 demo_out.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(salida, demo_out / f"demo-entregable-{modo}.docx")
+
+        # Prueba Modo Personal + blueprint-tecnico (sin contrato, sin firmas y sin membrete institucional)
+        (caso_dir / "ficha-entregable.json").unlink(missing_ok=True)
+        fp = json.loads((REPO / "plantillas" / "ficha-personal.json").read_text(encoding="utf-8"))
+        fp["nombre_proyecto"] = "Mi App Personal Demo"
+        (caso_dir / "ficha-personal.json").write_text(json.dumps(fp, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        salida_personal = caso_dir / "entregables-word" / "demo-personal-blueprint.docx"
+        cmd_p = [
+            sys.executable,
+            str(REPO / "scripts" / "exportar-word.py"),
+            "--caso",
+            slug,
+            "--tipo",
+            "blueprint-tecnico",
+            "--salida",
+            str(salida_personal),
+        ]
+        res_p = subprocess.run(cmd_p, cwd=str(REPO), capture_output=True, text=True)
+        assert res_p.returncode == 0, f"Fallo exportador (personal): {res_p.stderr or res_p.stdout}"
+        assert salida_personal.exists() and salida_personal.stat().st_size > 15000, "Word personal vacio o no creado"
+
+        doc_p = Document(str(salida_personal))
+        full_text = extract_all_text(doc_p)
+        assert len(doc_p.paragraphs) > 20, "Pocos parrafos en blueprint personal"
+        assert "Constancia de Entrega y Aprobación" not in full_text, "Modo personal no debe incluir bloque de firmas"
+        assert "Contrato / Proceso" not in full_text, "Modo personal no debe incluir campos contractuales"
+        assert "INSERTAR LOGO" not in full_text, "Modo personal debe usar encabezado limpio sin membrete institucional"
+        assert "BLUEPRINT TÉCNICO DE PRODUCTO" in full_text, "Falta encabezado de portada blueprint personal"
+        print(f"[OK] Exportacion Word modo 'personal' (blueprint-tecnico) verificada ({len(doc_p.paragraphs)} parrafos, {len(doc_p.tables)} tablas).")
+
+        if guardar_demo:
+            demo_out = REPO / "casos" / "demo-visual"
+            demo_out.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(salida_personal, demo_out / "demo-blueprint-personal.docx")
     finally:
         if caso_dir.exists():
             shutil.rmtree(caso_dir)

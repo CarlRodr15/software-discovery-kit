@@ -2,16 +2,16 @@
 
 # Software Discovery Kit
 
-### Estudio de Ingeniería Pre-Programación asistido por IA (Sector Público y Privado)
+### Estudio de Ingeniería Pre-Programación asistido por IA (Sector Público, Privado y Proyectos Personales)
 
 Metodología, skills para **Claude Code**, plantillas en Markdown/Mermaid y motor local de exportación a **Microsoft Word (`.docx`) membretado** para levantar requerimientos, diseñar arquitectura, modelar seguridad y producir **evidencias contractuales formales** antes de escribir una sola línea de código.
 
 [![CI Validación](https://github.com/CarlRodr15/software-discovery-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CarlRodr15/software-discovery-kit/actions/workflows/ci.yml)
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-1.2.0-1B365D?style=flat-square)](https://github.com/CarlRodr15/software-discovery-kit/releases)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-1.3.0-1B365D?style=flat-square)](https://github.com/CarlRodr15/software-discovery-kit/releases)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-0F766E?style=flat-square)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-7_Skills_Ready-D97706?style=flat-square)](.claude/skills)
 [![Python](https://img.shields.io/badge/Python-3.12%2B_%7C_python--docx-2563EB?style=flat-square&logo=python&logoColor=white)](scripts/exportar-word.py)
-[![Enfoque](https://img.shields.io/badge/Enfoque-Sector_P%C3%BAblico_%26_Privado-475569?style=flat-square)](#-entregables-formales-en-word-evidencia-contractual)
+[![Enfoque](https://img.shields.io/badge/Enfoque-P%C3%BAblico_%7C_Privado_%7C_Personal-475569?style=flat-square)](#-entregables-formales-en-word-evidencia-contractual)
 
 [![Estándares](https://img.shields.io/badge/Cumplimiento-Gobierno_Digital_%7C_MSPI_%7C_Ley_1581_%7C_NTC_5854_%7C_OWASP-334155?style=flat-square)](guias/06-guia-entregables-formales-word.md)
 
