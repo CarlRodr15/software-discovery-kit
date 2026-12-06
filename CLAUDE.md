@@ -30,3 +30,8 @@
 - **Principio de Austeridad IA:** Nunca propongas llamadas a modelos de IA donde una consulta SQL, una regla de negocio determinista o una validación simple resuelve el problema más rápido, más predecible y a $0.
 - **Autenticación y archivos:** Prohibido diseñar sistemas de autenticación caseros (usar proveedores probados como Supabase Auth, Auth.js o Clerk). Toda subida de archivos debe diseñarse con **URLs firmadas (Presigned URLs)** hacia almacenamiento privado (Cloudflare R2/S3) con limpieza de metadatos EXIF en imágenes.
 - **Cumplimiento legal desde el diseño:** Incluir desde requisitos autorización expresa **sin casillas pre-marcadas** + log auditable de aceptación (**Ley 1581 de 2012**), política de retención/supresión de datos y verificación de licencias de fuentes, imágenes y librerías open-source.
+
+## 6. Modo Proyecto Personal (`blueprint-tecnico` — v1.3)
+- Cuando el usuario indique que el proyecto es **personal** (o exista `ficha-personal.json` en `casos/<slug>/`), omite preguntas contractuales (número de contrato, supervisor, acta de firmas o formato institucional).
+- Enfócate al 100% en producto e ingeniería: visión y MVP, funcionalidades y reglas de negocio, modelo de datos/API/seguridad, diseño UX/UI, plan en cortes verticales y paquete `handoff/` para `vibe-coding-kit`.
+- El entregable recomendado en Word para proyectos personales es `--tipo blueprint-tecnico` (o `--modo personal`), que genera un documento técnico limpio (`01` a `05`) sin membrete contractual ni bloque de firmas.

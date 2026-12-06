@@ -41,6 +41,16 @@ ENTREGABLES = {
             "05-plan-riesgos-y-pruebas.md",
         ],
     },
+    "blueprint-tecnico": {
+        "titulo": "Blueprint Técnico de Producto y Desarrollo",
+        "archivos": [
+            "01-brief-y-alcance.md",
+            "02-requisitos-srs.md",
+            "03-arquitectura-y-datos.md",
+            "04-flujos-ux-ui.md",
+            "05-plan-riesgos-y-pruebas.md",
+        ],
+    },
     "propuesta": {
         "titulo": "Propuesta de Alcance, Entregables y Control de Cambios",
         "archivos": ["propuesta-cliente.md"],
@@ -64,6 +74,7 @@ def find_style(doc, candidates):
 
 
 def add_safe_heading(doc, text: str, level: int, color_hex: str):
+    text = text.replace("`", "")
     lvl = max(1, min(level, 4))
     rgb = hex_to_rgb(color_hex)
     style = find_style(doc, [f"Heading {lvl}", f"Heading{lvl}", f"Título {lvl}", f"Titulo {lvl}", f"Ttulo{lvl}"])
@@ -73,7 +84,6 @@ def add_safe_heading(doc, text: str, level: int, color_hex: str):
             run.font.color.rgb = rgb if lvl <= 2 else RGBColor(30, 41, 59)
         return p
 
-    # Fallback compatible con cualquier plantilla creada en Word sin estilos Heading
     sizes = {1: 16, 2: 13.5, 3: 11.5, 4: 10.5}
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(14 if lvl == 1 else 10 if lvl == 2 else 6)
@@ -157,6 +167,18 @@ def set_cell_margins(cell, top=80, bottom=80, left=120, right=120):
     tc_pr.append(tc_mar)
 
 
+def add_bottom_border(paragraph, color_hex: str = "CBD5E1"):
+    p_pr = paragraph._p.get_or_add_pPr()
+    p_bdr = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), "6")
+    bottom.set(qn("w:space"), "4")
+    bottom.set(qn("w:color"), color_hex.lstrip("#"))
+    p_bdr.append(bottom)
+    p_pr.append(p_bdr)
+
+
 def add_page_number_field(paragraph, field_name: str):
     run = paragraph.add_run()
     run.font.size = Pt(8.5)
@@ -231,6 +253,48 @@ def crear_membrete_base(destino: Path, color_hex: str = "1B365D"):
     doc.save(str(destino))
 
 
+def crear_documento_personal(ficha: dict, color_hex: str = "0F172A") -> Document:
+    """Documento limpio sin membrete contractual para proyectos personales."""
+    doc = Document()
+    section = doc.sections[0]
+    section.page_width = Inches(8.5)
+    section.page_height = Inches(11.0)
+    section.top_margin = Inches(0.9)
+    section.bottom_margin = Inches(0.85)
+    section.left_margin = Inches(0.95)
+    section.right_margin = Inches(0.95)
+
+    normal = doc.styles["Normal"]
+    normal.font.name = "Calibri"
+    normal.font.size = Pt(10.5)
+    normal.font.color.rgb = RGBColor(30, 41, 59)
+
+    nombre = ficha.get("nombre_proyecto", "Proyecto Personal")
+    version = ficha.get("version", "1.0")
+
+    header = section.header
+    hp = header.paragraphs[0]
+    hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    add_bottom_border(hp, "E2E8F0")
+    rh = hp.add_run(f"{nombre}   •   Blueprint Técnico v{version}")
+    rh.font.size = Pt(8.5)
+    rh.font.color.rgb = RGBColor(100, 116, 139)
+
+    footer = section.footer
+    fp = footer.paragraphs[0]
+    fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    r_left = fp.add_run("Documento Técnico de Producto   |   Página ")
+    r_left.font.size = Pt(8.5)
+    r_left.font.color.rgb = RGBColor(100, 116, 139)
+    add_page_number_field(fp, "PAGE")
+    r_mid = fp.add_run(" de ")
+    r_mid.font.size = Pt(8.5)
+    r_mid.font.color.rgb = RGBColor(100, 116, 139)
+    add_page_number_field(fp, "NUMPAGES")
+
+    return doc
+
+
 def add_inline_formatted(paragraph, text: str):
     token_re = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)")
     parts = token_re.split(text)
@@ -238,7 +302,7 @@ def add_inline_formatted(paragraph, text: str):
         if not part:
             continue
         if part.startswith("**") and part.endswith("**"):
-            r = paragraph.add_run(part[2:-2])
+            r = paragraph.add_run(part[2:-2].replace("`", ""))
             r.bold = True
         elif part.startswith("`") and part.endswith("`"):
             r = paragraph.add_run(part[1:-1])
@@ -246,7 +310,7 @@ def add_inline_formatted(paragraph, text: str):
             r.font.size = Pt(9.5)
             r.font.color.rgb = RGBColor(15, 23, 42)
         elif part.startswith("*") and part.endswith("*"):
-            r = paragraph.add_run(part[1:-1])
+            r = paragraph.add_run(part[1:-1].replace("`", ""))
             r.italic = True
         else:
             paragraph.add_run(part)
@@ -266,7 +330,7 @@ def add_styled_table(doc, headers, rows, color_hex: str):
         p = cell.paragraphs[0]
         p.paragraph_format.space_before = Pt(2)
         p.paragraph_format.space_after = Pt(2)
-        r = p.add_run(h.strip())
+        r = p.add_run(h.strip().replace("`", ""))
         r.bold = True
         r.font.size = Pt(9.5)
         r.font.color.rgb = RGBColor(255, 255, 255)
@@ -274,7 +338,7 @@ def add_styled_table(doc, headers, rows, color_hex: str):
     for i, row in enumerate(rows):
         bg = "F8FAFC" if i % 2 == 1 else "FFFFFF"
         for j in range(len(headers)):
-            val = row[j].strip() if j < len(row) else ""
+            val = (row[j].strip() if j < len(row) else "").replace("[ ] ", "☐ ").replace("[x] ", "☑ ").replace("[X] ", "☑ ")
             cell = table.rows[i + 1].cells[j]
             set_cell_shading(cell, bg)
             set_cell_margins(cell, 70, 70, 100, 100)
@@ -352,15 +416,18 @@ def render_mermaid_to_png(mermaid_code: str, out_png: Path) -> bool:
 def add_portada(doc, ficha: dict, titulo_doc: str, color_hex: str):
     modo = ficha.get("modo", "publico").lower()
     rgb = hex_to_rgb(color_hex)
+    fecha_str = ficha.get("fecha") or date.today().isoformat()
 
     p_kicker = doc.add_paragraph()
     p_kicker.paragraph_format.space_before = Pt(24)
     p_kicker.paragraph_format.space_after = Pt(6)
-    rk = p_kicker.add_run(
-        "EVIDENCIA CONTRACTUAL Y TÉCNICA — SECTOR PÚBLICO"
-        if modo == "publico"
-        else "DOCUMENTO TÉCNICO DE INGENIERÍA PRE-DESARROLLO"
-    )
+    if modo == "personal":
+        kicker_txt = "BLUEPRINT TÉCNICO DE PRODUCTO — PROYECTO PERSONAL"
+    elif modo == "publico":
+        kicker_txt = "EVIDENCIA CONTRACTUAL Y TÉCNICA — SECTOR PÚBLICO"
+    else:
+        kicker_txt = "DOCUMENTO TÉCNICO DE INGENIERÍA PRE-DESARROLLO"
+    rk = p_kicker.add_run(kicker_txt)
     rk.bold = True
     rk.font.size = Pt(10)
     rk.font.color.rgb = rgb
@@ -379,7 +446,32 @@ def add_portada(doc, ficha: dict, titulo_doc: str, color_hex: str):
     rs.font.size = Pt(13)
     rs.font.color.rgb = RGBColor(51, 65, 85)
 
-    fecha_str = ficha.get("fecha") or date.today().isoformat()
+    if modo == "personal":
+        autor = ficha.get("autor") or ficha.get("contratista_o_responsable") or "[Autor]"
+        meta_rows = [
+            ["Proyecto", ficha.get("nombre_proyecto", "[Nombre del Proyecto]")],
+            ["Autor / Creador", autor],
+            ["Tipo de Aplicación", ficha.get("tipo_app", "[Web / PWA / Móvil / API]")],
+            ["Stack Objetivo", ficha.get("stack_objetivo", "[Por definir en arquitectura]")],
+            ["Repositorio", ficha.get("repositorio", "[Pendiente de creación]")],
+            ["Versión / Fecha", f"v{ficha.get('version', '1.0')} — {fecha_str}"],
+        ]
+        add_styled_table(doc, ["Ficha Técnica", "Detalle"], meta_rows, color_hex)
+
+        estandares = ficha.get("estandares_tecnicos")
+        if estandares is None:
+            estandares = ficha.get("marco_normativo")
+        if estandares:
+            add_callout_box(
+                doc,
+                "Estándares Técnicos de Referencia",
+                "\n".join(f"• {item}" for item in estandares),
+                "F1F5F9",
+                color_hex,
+            )
+        doc.add_page_break()
+        return
+
     if modo == "publico":
         meta_rows = [
             ["Entidad", ficha.get("entidad_o_cliente", "[Nombre de la Entidad]")],
@@ -572,11 +664,41 @@ def add_bloque_firmas(doc, ficha: dict, color_hex: str):
     add_styled_table(doc, ["Elaboró / Entrega", "Revisó / Recibe a satisfacción"], firmas, color_hex)
 
 
+def cargar_ficha(caso_dir: Path, repo_root: Path, slug: str, tipo: str, modo_cli: str | None) -> dict:
+    ficha_personal_caso = caso_dir / "ficha-personal.json"
+    ficha_std_caso = caso_dir / "ficha-entregable.json"
+
+    if modo_cli == "personal" and ficha_personal_caso.exists():
+        ficha = json.loads(ficha_personal_caso.read_text(encoding="utf-8"))
+    elif ficha_std_caso.exists():
+        ficha = json.loads(ficha_std_caso.read_text(encoding="utf-8"))
+    elif ficha_personal_caso.exists():
+        ficha = json.loads(ficha_personal_caso.read_text(encoding="utf-8"))
+    else:
+        default_tpl = (
+            repo_root / "plantillas" / "ficha-personal.json"
+            if (modo_cli == "personal" or tipo == "blueprint-tecnico")
+            else repo_root / "plantillas" / "ficha-entregable.json"
+        )
+        ficha = json.loads(default_tpl.read_text(encoding="utf-8"))
+        ficha["nombre_proyecto"] = slug
+
+    if modo_cli:
+        ficha["modo"] = modo_cli
+    elif tipo == "blueprint-tecnico" and "modo" not in ficha:
+        ficha["modo"] = "personal"
+
+    return ficha
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Exporta entregables Markdown de software-discovery-kit a Word (.docx) editable con membrete.")
+    parser = argparse.ArgumentParser(
+        description="Exporta entregables Markdown de software-discovery-kit a Word (.docx) editable (modos publico, privado y personal)."
+    )
     parser.add_argument("--crear-membrete", type=str, help="Crea la plantilla membrete-base.docx en la ruta indicada y termina.")
-    parser.add_argument("--caso", type=str, help="Nombre de la carpeta dentro de casos/ (ej. portal-tramites).")
+    parser.add_argument("--caso", type=str, help="Nombre de la carpeta dentro de casos/ (ej. mi-app-personal).")
     parser.add_argument("--tipo", type=str, choices=list(ENTREGABLES.keys()), default="informe-integral", help="Tipo de entregable Word a compilar.")
+    parser.add_argument("--modo", type=str, choices=["publico", "privado", "personal"], default=None, help="Sobrescribe el modo definido en la ficha JSON (publico, privado o personal).")
     parser.add_argument("--membrete", type=str, help="Ruta a plantilla .docx personalizada con membrete.")
     parser.add_argument("--salida", type=str, help="Ruta de salida personalizada para el .docx.")
     parser.add_argument("--mermaid", action="store_true", help="Renderiza diagramas Mermaid a PNG e incrusta las imágenes en el Word.")
@@ -597,19 +719,18 @@ def main():
     if not caso_dir.exists():
         sys.exit(f"ERROR: No existe la carpeta del caso: {caso_dir}")
 
-    ficha_path = caso_dir / "ficha-entregable.json"
-    if ficha_path.exists():
-        ficha = json.loads(ficha_path.read_text(encoding="utf-8"))
+    ficha = cargar_ficha(caso_dir, repo_root, args.caso, args.tipo, args.modo)
+    modo = ficha.get("modo", "publico").lower()
+    color_hex = ficha.get("color_primario", "0F172A" if modo == "personal" else "1B365D")
+
+    if modo == "personal" and not args.membrete:
+        doc = crear_documento_personal(ficha, color_hex)
     else:
-        ficha = json.loads((repo_root / "plantillas" / "ficha-entregable.json").read_text(encoding="utf-8"))
-        ficha["nombre_proyecto"] = args.caso
+        membrete_path = Path(args.membrete) if args.membrete else (repo_root / "plantillas" / "word" / "membrete-base.docx")
+        if not membrete_path.exists():
+            crear_membrete_base(membrete_path, color_hex)
+        doc = Document(str(membrete_path))
 
-    color_hex = ficha.get("color_primario", "1B365D")
-    membrete_path = Path(args.membrete) if args.membrete else (repo_root / "plantillas" / "word" / "membrete-base.docx")
-    if not membrete_path.exists():
-        crear_membrete_base(membrete_path, color_hex)
-
-    doc = Document(str(membrete_path))
     cfg = ENTREGABLES[args.tipo]
     add_portada(doc, ficha, cfg["titulo"], color_hex)
 
@@ -628,13 +749,14 @@ def main():
     if encontrados == 0:
         sys.exit(f"ERROR: No se encontraron archivos Markdown fuente para '{args.tipo}' dentro de {caso_dir}")
 
-    add_bloque_firmas(doc, ficha, color_hex)
+    if modo != "personal":
+        add_bloque_firmas(doc, ficha, color_hex)
 
     entregables_dir = caso_dir / "entregables-word"
     entregables_dir.mkdir(parents=True, exist_ok=True)
     out_path = Path(args.salida) if args.salida else (entregables_dir / f"{args.caso}-{args.tipo}.docx")
     doc.save(str(out_path))
-    print(f"OK: Documento Word generado en {out_path} ({encontrados} archivo(s) compilado(s))")
+    print(f"OK: Documento Word ({modo}) generado en {out_path} ({encontrados} archivo(s) compilado(s))")
 
 
 if __name__ == "__main__":

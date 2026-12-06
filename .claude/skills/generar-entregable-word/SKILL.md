@@ -49,3 +49,9 @@ Ejecuta exactamente el script local del repositorio:
 
 1. Confirma que el archivo `.docx` quedó creado dentro de `casos/<slug>/entregables-word/`.
 2. Informa al usuario la ruta exacta del archivo generado y recuérdale que puede abrirlo en Microsoft Word para ajustar diseño gráfico, insertar anexos o exportar a PDF para radicación/supervisión.
+
+## Modo Proyecto Personal (`blueprint-tecnico` — v1.3)
+- Para proyectos personales o propios del autor (sin burocracia contractual ni firmas), utiliza `plantillas/ficha-personal.json` dentro del caso y ejecuta:
+  `python scripts/exportar-word.py --caso <slug> --tipo blueprint-tecnico`
+- Este modo compila en un único `.docx` limpio y técnico (`01` a `05`: visión/MVP, funciones, arquitectura/BD/seguridad, UX/UI y plan de desarrollo/pruebas), omitiendo campos de contrato, control documental y bloque de firmas.
+- También puedes forzar este formato en cualquier caso pasando `--modo personal` (y opcionalmente `--mermaid` para incrustar los diagramas PNG).

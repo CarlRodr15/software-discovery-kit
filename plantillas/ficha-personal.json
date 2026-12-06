@@ -1,0 +1,17 @@
+{
+  "modo": "personal",
+  "nombre_proyecto": "[Nombre de tu App o Proyecto Personal]",
+  "autor": "Carlos Andrés Rodríguez Benjumea",
+  "tipo_app": "[Web / PWA / Móvil / Escritorio / API]",
+  "stack_objetivo": "[Ej. React + Vite + Tailwind + Supabase + Cloudflare]",
+  "repositorio": "[Ej. github.com/usuario/mi-app]",
+  "version": "1.0",
+  "fecha": "",
+  "color_primario": "0F172A",
+  "estandares_tecnicos": [
+    "Arquitectura limpia en cortes verticales, validaciones Zod y principio de Austeridad IA.",
+    "Seguridad AppSec (OWASP Top 10, RLS/RBAC en servidor, Presigned URLs para archivos).",
+    "Diseño responsive Mobile-First y accesibilidad WCAG 2.1 Nivel AA (objetivo táctil >= 44x44px).",
+    "Operación optimizada en infraestructura gratuita o de bajo costo (Cloudflare / Supabase / R2)."
+  ]
+}

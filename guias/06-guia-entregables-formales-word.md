@@ -63,3 +63,10 @@ Para generar copias temporales de inspección visual en `casos/demo-visual/` (ig
     python scripts/test-kit.py --guardar-demo
 
 Elimina `casos/demo-visual/` una vez revisados los archivos para mantener limpio tu espacio local.
+
+## Modo Personal: Blueprint Técnico de Producto (`v1.3`)
+Para proyectos propios donde solo necesitas un documento técnico completo (funciones, arquitectura, base de datos, diseño UX/UI y plan de desarrollo) sin contrato ni firmas:
+
+1. Copia `plantillas/ficha-personal.json` en `casos/<slug>/ficha-personal.json` y completa `nombre_proyecto`, `tipo_app`, `stack_objetivo` y `repositorio`.
+2. Ejecuta: `python scripts/exportar-word.py --caso <slug> --tipo blueprint-tecnico` (agrega `--mermaid` si deseas incrustar los diagramas como imágenes PNG).
+3. El motor crea automáticamente un `.docx` con encabezado minimalista, ficha técnica compacta y el desarrollo completo de `01` a `05`, listo para consultar mientras programas o archivar en tu portafolio.
